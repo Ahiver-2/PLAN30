@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0a0a">
+<title>Plan 30 Días — Baloncesto Cusco</title>
+<link rel="manifest" href="data:application/json,{%22name%22:%22Plan30%20Basketball%22,%22short_name%22:%22Plan30%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%230a0a0a%22,%22theme_color%22:%22%2300e676%22}">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--s1:#141414;--s2:#1e1e1e;--s3:#2a2a2a;--b1:rgba(255,255,255,0.07);--b2:rgba(255,255,255,0.13);--g:#00e676;--gd:rgba(0,230,118,0.1);--o:#ff6d00;--od:rgba(255,109,0,0.1);--bl:#448aff;--bld:rgba(68,138,255,0.1);--r:#ff1744;--rd:rgba(255,23,68,0.1);--am:#ffab00;--amd:rgba(255,171,0,0.1);--pu:#d500f9;--tx:#f0f0f0;--t2:#999;--t3:#555;--rad:14px;--rads:10px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx)}
+body{display:flex;flex-direction:column;max-width:480px;margin:0 auto}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity 0.6s}
+.sp-ball{font-size:60px;animation:spb 0.9s ease-in-out infinite alternate}
+@keyframes spb{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-18px) rotate(5deg)}}
+.sp-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;text-align:center;line-height:1.2}
+.sp-title span{color:var(--g)}
+.sp-sub{font-size:13px;color:var(--t2)}
+.sp-bar{width:200px;height:3px;background:var(--s2);border-radius:2px;overflow:hidden;margin-top:8px}
+.sp-bar-f{height:100%;background:var(--g);width:0;animation:spl 2s ease forwards}
+@keyframes spl{to{width:100%}}
+
+/* LAYOUT */
+.topbar{background:var(--bg);border-bottom:1px solid var(--b1);padding:12px 14px 10px;flex-shrink:0;padding-top:max(12px,env(safe-area-inset-top))}
+.tb-row{display:flex;align-items:center;justify-content:space-between}
+.tb-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800}
+.tb-title span{color:var(--g)}
+.tb-badge{background:var(--gd);color:var(--g);font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid rgba(0,230,118,0.2)}
+.tb-date{font-size:11px;color:var(--t2);margin-top:2px}
+
+.hero{margin:10px 12px 0;background:var(--s1);border:1px solid var(--b2);border-radius:var(--rad);padding:12px;flex-shrink:0}
+.hero-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#0a0a0a;flex-shrink:0}
+.hero-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+.hero-sub{font-size:11px;color:var(--t2);margin-top:1px}
+.stats-g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.stc{background:var(--s2);border-radius:8px;padding:7px 5px;text-align:center}
+.stc-v{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--g)}
+.stc-l{font-size:9px;color:var(--t2);margin-top:1px;line-height:1.3}
+
+.ov-wrap{margin:8px 12px 0}
+.ov-top{display:flex;justify-content:space-between;margin-bottom:4px}
+.ov-top span{font-size:11px;color:var(--t2)}
+.ov-top strong{font-size:11px;color:var(--g)}
+.ov-bar{height:4px;background:var(--s2);border-radius:2px;overflow:hidden}
+.ov-fill{height:100%;background:var(--g);border-radius:2px;transition:width 0.5s}
+
+.nav{display:flex;background:var(--bg);border-top:1px solid var(--b1);padding-bottom:max(6px,env(safe-area-inset-bottom));flex-shrink:0}
+.nb{flex:1;padding:8px 2px 5px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--t3);cursor:pointer;transition:color 0.2s}
+.nb svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;transition:stroke 0.2s}
+.nb.active{color:var(--g)}
+.nb.active svg{stroke:var(--g)}
+
+.content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen{display:none;padding:10px 12px 24px}
+.screen.active{display:block}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);margin-bottom:8px;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;cursor:pointer}
+.ch-left{display:flex;align-items:center;gap:9px}
+.cd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.ch-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.ch-sub{font-size:10px;color:var(--t2);margin-top:1px}
+.ch-right{display:flex;align-items:center;gap:6px}
+.mprog{font-size:10px;color:var(--t2)}
+.mbar{width:40px;height:3px;background:var(--s2);border-radius:2px;overflow:hidden}
+.mbar-f{height:100%;border-radius:2px;transition:width 0.3s}
+.chev{font-size:18px;color:var(--t3);transition:transform 0.2s;line-height:1}
+.chev.open{transform:rotate(180deg)}
+.card-body{padding:0 13px 13px;border-top:1px solid var(--b1)}
+.sec-lbl{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--t3);margin:10px 0 7px}
+
+/* EXERCISE ITEMS */
+.ex-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--b1)}
+.ex-item:last-child{border-bottom:none}
+.chkbox{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--b2);cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;background:transparent}
+.chkbox.on{background:var(--g);border-color:var(--g)}
+.chkbox.on::after{content:'✓';color:#0a0a0a;font-size:12px;font-weight:700}
+.ex-content{flex:1;min-width:0}
+.ex-name{font-size:13px;color:var(--tx);line-height:1.4;transition:color 0.2s}
+.ex-name.done{color:var(--t3);text-decoration:line-through}
+.ex-detail{font-size:11px;color:var(--t2);margin-top:2px}
+.ex-img-btn{width:52px;height:52px;border-radius:8px;overflow:hidden;flex-shrink:0;cursor:pointer;border:1px solid var(--b2);background:var(--s2);display:flex;align-items:center;justify-content:center}
+.ex-img-btn img{width:100%;height:100%;object-fit:cover}
+.ex-img-btn .no-img{font-size:20px}
+
+/* MODAL */
+#modal{position:fixed;inset:0;z-index:500;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0.7)}
+#modal.open{display:flex}
+.modal-box{background:var(--s1);border-radius:var(--rad) var(--rad) 0 0;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;padding:20px 16px 32px}
+.modal-close{width:100%;text-align:right;margin-bottom:8px}
+.modal-close button{background:var(--s2);border:none;color:var(--t2);font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer}
+.modal-img{width:100%;height:200px;border-radius:var(--rads);overflow:hidden;background:var(--s2);display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-img .fallback-icon{font-size:60px}
+.modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:4px}
+.modal-sets{font-size:13px;color:var(--g);margin-bottom:12px}
+.modal-section{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--t3);margin-bottom:6px}
+.modal-desc{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:12px}
+.modal-steps{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.modal-steps li{display:flex;gap:8px;font-size:13px;color:var(--tx);line-height:1.4}
+.modal-steps li::before{content:attr(data-n);width:20px;height:20px;border-radius:50%;background:var(--gd);color:var(--g);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.modal-tip{background:var(--gd);border:1px solid rgba(0,230,118,0.2);border-radius:var(--rads);padding:10px 12px;font-size:12px;color:var(--g);line-height:1.5}
+
+/* HOY */
+.today-hero{background:var(--g);border-radius:var(--rad);padding:16px;margin-bottom:10px;color:#0a0a0a}
+.th-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:0.7;margin-bottom:2px}
+.th-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1.1}
+.th-sub{font-size:12px;opacity:0.75;margin-top:3px}
+.th-pct{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;margin-top:8px;line-height:1}
+.th-pct span{font-size:14px;font-weight:400;opacity:0.65}
+.water-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);padding:12px;margin-bottom:8px}
+.water-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--bl)}
+.water-grid{display:flex;flex-wrap:wrap;gap:5px}
+.wglass{width:30px;height:38px;border-radius:6px;border:1px solid var(--b2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all 0.15s}
+.wglass.full{border-color:var(--bl);background:var(--bld)}
+.water-txt{font-size:12px;color:var(--bl);margin-top:6px;font-family:'Syne',sans-serif;font-weight:700}
+.meal-mini{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);padding:12px;margin-bottom:8px}
+.mm-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:8px}
+.mm-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--b1)}
+.mm-row:last-child{border-bottom:none}
+.mm-time{font-size:11px;color:var(--g);font-weight:500;min-width:55px;flex-shrink:0;padding-top:1px}
+.mm-food{font-size:12px;color:var(--tx);line-height:1.4}
+
+/* ALCOHOL RECOVERY */
+.alco-btn{width:100%;padding:14px;background:var(--rd);border:1px solid rgba(255,23,68,0.3);border-radius:var(--rad);color:var(--r);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;transition:all 0.2s}
+.alco-btn:active{opacity:0.8}
+#alco-modal{position:fixed;inset:0;z-index:600;display:none;align-items:flex-end;background:rgba(0,0,0,0.8)}
+#alco-modal.open{display:flex}
+.alco-box{background:var(--s1);border-radius:var(--rad) var(--rad) 0 0;width:100%;max-height:88vh;overflow-y:auto;padding:20px 16px 36px}
+.alco-header{background:var(--rd);border-radius:var(--rads);padding:14px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.alco-icon{font-size:32px;flex-shrink:0}
+.alco-htitle{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--r)}
+.alco-hsub{font-size:12px;color:var(--t2);margin-top:2px}
+.alco-step{background:var(--s2);border-radius:var(--rads);padding:12px;margin-bottom:8px;display:flex;gap:10px}
+.alco-sn{width:26px;height:26px;border-radius:50%;background:var(--am);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:#0a0a0a;flex-shrink:0;margin-top:1px}
+.alco-stitle{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--tx);margin-bottom:3px}
+.alco-sdesc{font-size:12px;color:var(--t2);line-height:1.5}
+.alco-truth{background:var(--amd);border:1px solid rgba(255,171,0,0.25);border-radius:var(--rads);padding:12px;margin-bottom:14px}
+.alco-truth-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--am);margin-bottom:6px}
+.alco-truth-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,171,0,0.1);font-size:12px}
+.alco-truth-row:last-child{border-bottom:none}
+.alco-truth-row span{color:var(--t2)}
+.alco-truth-row strong{color:var(--am)}
+
+/* NUT */
+.nut-macro-hero{background:var(--od);border:1px solid rgba(255,109,0,0.2);border-radius:var(--rad);padding:13px;margin-bottom:10px}
+.nmh-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--o);margin-bottom:8px}
+.nmh-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.nmh-card{background:var(--s1);border-radius:var(--rads);padding:9px}
+.nmh-val{font-family:'Syne',sans-serif;font-size:19px;font-weight:800}
+.nmh-lbl{font-size:10px;color:var(--t2);margin-top:1px}
+.meal-card2{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);margin-bottom:8px;overflow:hidden}
+.mc2-top{background:var(--s2);padding:9px 13px;display:flex;justify-content:space-between;align-items:center}
+.mc2-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.mc2-kcal{font-size:11px;color:var(--g)}
+.mc2-body{padding:11px 13px}
+.mc2-item{display:flex;align-items:baseline;gap:5px;padding:4px 0;font-size:12px}
+.mc2-item::before{content:'→';color:var(--t3);font-size:11px;flex-shrink:0}
+.mc2-item span{color:var(--t2)}
+.mc2-tip{background:var(--s2);border-radius:var(--rads);padding:8px 10px;font-size:11px;color:var(--t2);line-height:1.5;margin-top:8px}
+.mc2-tip strong{color:var(--tx)}
+.pills-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pill{font-size:10px;padding:2px 8px;border-radius:20px}
+.pill-p{background:var(--bld);color:var(--bl)}
+.pill-c{background:var(--gd);color:var(--g)}
+.pill-no{background:var(--rd);color:var(--r)}
+.elim-card{background:var(--rd);border:1px solid rgba(255,23,68,0.2);border-radius:var(--rad);padding:12px;margin-bottom:8px}
+.elim-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--r);margin-bottom:8px}
+.elim-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,23,68,0.1)}
+.elim-row:last-child{border-bottom:none}
+.ex-cross{width:18px;height:18px;border-radius:50%;background:var(--r);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;flex-shrink:0}
+.er-name{font-size:12px;color:var(--tx);flex:1}
+.er-why{font-size:10px;color:var(--t2);margin-top:1px}
+.er-rep{font-size:10px;color:var(--g);background:var(--gd);padding:2px 7px;border-radius:20px;flex-shrink:0}
+
+/* MENTAL */
+.mantra-box{background:var(--s1);border:1px solid rgba(213,0,249,0.2);border-radius:var(--rad);padding:14px;margin-bottom:8px;position:relative;overflow:hidden}
+.mantra-box::before{content:'"';position:absolute;top:-12px;right:8px;font-size:80px;color:rgba(213,0,249,0.08);font-family:Georgia,serif}
+.mb-lbl{font-size:10px;color:var(--pu);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.mb-text{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.5;color:var(--tx)}
+.mb-auth{font-size:11px;color:var(--t2);margin-top:4px}
+.crisis-c{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);margin-bottom:8px;overflow:hidden}
+.cc-head{background:var(--s2);padding:10px 13px;display:flex;align-items:center;gap:8px}
+.cc-n{width:22px;height:22px;border-radius:50%;background:var(--am);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:#0a0a0a;flex-shrink:0}
+.cc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.cc-body{padding:11px 13px}
+.cc-prob{font-size:12px;color:var(--r);font-style:italic;margin-bottom:6px}
+.cc-sol{font-size:12px;color:var(--t2);line-height:1.5}
+.rule-card2{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);padding:13px;margin-bottom:8px;display:flex;gap:10px}
+.rc2-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:rgba(0,230,118,0.15);line-height:1;flex-shrink:0;min-width:30px}
+.rc2-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--g);margin-bottom:3px}
+.rc2-text{font-size:12px;color:var(--t2);line-height:1.5}
+.proj-table{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);overflow:hidden;margin-bottom:10px}
+.pt-row{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:1px solid var(--b1)}
+.pt-row:last-child{border-bottom:none}
+.pt-week{font-family:'Syne',sans-serif;font-size:12px;font-weight:700}
+.pt-note{font-size:10px;color:var(--t2);margin-top:1px}
+.pt-kg{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--g)}
+.pt-row.final .pt-kg{color:var(--o)}
+.mcheck-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);padding:13px;margin-bottom:8px}
+.mc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:8px}
+.mc-wtabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.mc-wtab{padding:5px 11px;border-radius:20px;border:1px solid var(--b2);background:transparent;font-size:11px;color:var(--t2);cursor:pointer}
+.mc-wtab.active{background:var(--s2);color:var(--tx)}
+
+/* PROGRESS */
+.ph-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);padding:14px;margin-bottom:8px}
+.ph-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:3px}
+.ph-sub{font-size:12px;color:var(--t2);margin-bottom:10px}
+.ph-bar{height:7px;background:var(--s2);border-radius:4px;overflow:hidden;margin-bottom:5px}
+.ph-fill{height:100%;background:var(--g);border-radius:4px;transition:width 0.5s}
+.ph-pct{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--g)}
+.wpc{background:var(--s1);border:1px solid var(--b1);border-radius:var(--rad);padding:12px;margin-bottom:7px}
+.wpc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.wpc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.wpc-pct{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--g)}
+.wpc-bar{height:4px;background:var(--s2);border-radius:2px;overflow:hidden;margin-bottom:4px}
+.wpc-fill{height:100%;background:var(--g);border-radius:2px;transition:width 0.5s}
+.wpc-sub{font-size:11px;color:var(--t2)}
+
+/* WEEK TABS */
+.week-tabs{display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
+.week-tabs::-webkit-scrollbar{display:none}
+.wtab{padding:6px 14px;border-radius:20px;border:1px solid var(--b2);background:transparent;font-size:12px;color:var(--t2);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.2s}
+.wtab.active{background:var(--g);color:#0a0a0a;border-color:var(--g);font-weight:500}
+
+.sec-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+.sec-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="sp-ball">🏀</div>
+  <div class="sp-title">Plan <span>30</span> días<br>Baloncesto</div>
+  <div class="sp-sub">Cusco · Universidad Andina · Tu plan desde mañana</div>
+  <div class="sp-bar"><div class="sp-bar-f"></div></div>
+</div>
+
+<!-- EXERCISE MODAL -->
+<div id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-close"><button onclick="closeModalBtn()">Cerrar ✕</button></div>
+    <div class="modal-img"><img id="m-img" src="" alt="" onerror="this.style.display='none';document.getElementById('m-fallback').style.display='flex'"><div id="m-fallback" class="fallback-icon" style="display:none">💪</div></div>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-sets" id="m-sets"></div>
+    <div class="modal-section">Cómo ejecutarlo</div>
+    <ol class="modal-steps" id="m-steps"></ol>
+    <div class="modal-section">Músculo trabajado</div>
+    <div class="modal-desc" id="m-muscle"></div>
+    <div class="modal-tip" id="m-tip"></div>
+  </div>
+</div>
+
+<!-- ALCOHOL RECOVERY MODAL -->
+<div id="alco-modal" onclick="closeAlcoModal(event)">
+  <div class="alco-box" id="alco-box">
+    <div class="modal-close"><button onclick="document.getElementById('alco-modal').classList.remove('open')">Cerrar ✕</button></div>
+    <div class="alco-header">
+      <div class="alco-icon">🍺</div>
+      <div>
+        <div class="alco-htitle">Tomé alcohol anoche</div>
+        <div class="alco-hsub">Protocolo de recuperación para no perder tu esfuerzo</div>
+      </div>
+    </div>
+    <div class="alco-truth">
+      <div class="alco-truth-title">⚠️ La verdad de lo que pasó anoche</div>
+      <div class="alco-truth-row"><span>Calorías extra consumidas</span><strong>600-1,200 kcal</strong></div>
+      <div class="alco-truth-row"><span>Horas bloqueada la quema de grasa</span><strong>24-36 horas</strong></div>
+      <div class="alco-truth-row"><span>Pérdida de hidratación extra</span><strong>1-2 litros</strong></div>
+      <div class="alco-truth-row"><span>Inflamación muscular adicional</span><strong>Alta</strong></div>
+      <div class="alco-truth-row"><span>Impacto en tu progreso semanal</span><strong>-30% a -50%</strong></div>
+    </div>
+    <div class="sec-title" style="margin-top:0"><div class="sec-dot" style="background:var(--am)"></div>Protocolo de recuperación — hazlo HOY</div>
+    <div class="alco-step">
+      <div class="alco-sn">1</div>
+      <div>
+        <div class="alco-stitle">🌅 Al despertar — PRIMERO ESTO</div>
+        <div class="alco-sdesc">Toma 750ml de agua con una pizca de sal y el jugo de 1 limón. El alcohol te deshidrató severamente. Sin esto, tu día entero será peor. No tomes café hasta haber tomado agua primero.</div>
+      </div>
+    </div>
+    <div class="alco-step">
+      <div class="alco-sn">2</div>
+      <div>
+        <div class="alco-stitle">🥚 Desayuno de recuperación</div>
+        <div class="alco-sdesc">4 huevos revueltos + avena + plátano. No te saltes el desayuno "para compensar" — eso empeora todo. El hígado necesita nutrientes para procesar el acetaldehído. Nada de café en ayunas.</div>
+      </div>
+    </div>
+    <div class="alco-step">
+      <div class="alco-sn">3</div>
+      <div>
+        <div class="alco-stitle">💧 Agua todo el día — 4 litros</div>
+        <div class="alco-sdesc">Hoy necesitas 4L en vez de 3L. Cada hora toma 200-250ml. El agua activa el metabolismo que el alcohol apagó. Añade electrolitos si puedes (una pizca de sal en cada vaso).</div>
+      </div>
+    </div>
+    <div class="alco-step">
+      <div class="alco-sn">4</div>
+      <div>
+        <div class="alco-stitle">🏋️ Gym: SÍ, pero modificado</div>
+        <div class="alco-sdesc">Si tienes gym hoy, ve. Pero baja el peso 20% y enfócate en cardio moderado 30-40 min (no HIIT). El HIIT con resaca aumenta el cortisol peligrosamente. Fuerza ligera + cardio suave = activas la quema sin destruirte.</div>
+      </div>
+    </div>
+    <div class="alco-step">
+      <div class="alco-sn">5</div>
+      <div>
+        <div class="alco-stitle">🍗 Proteína alta todo el día</div>
+        <div class="alco-sdesc">Come proteína en cada comida: desayuno, almuerzo, merienda y cena. El alcohol degradó proteína muscular. Necesitas mínimo 180-200g de proteína hoy para compensar. Atún, huevos, pollo — sin excusas.</div>
+      </div>
+    </div>
+    <div class="alco-step">
+      <div class="alco-sn">6</div>
+      <div>
+        <div class="alco-stitle">🚫 Evita esto para no empeorar</div>
+        <div class="alco-sdesc">No: ayuno como castigo (empeora la resaca y degrada músculo) · No: HIIT intenso (cortisol + resaca = lesión) · No: comida grasa/chatarra "para la resaca" (mito — solo suma calorías) · No: más alcohol "para curar" (amplifica el daño).</div>
+      </div>
+    </div>
+    <div class="alco-step">
+      <div class="alco-sn">7</div>
+      <div>
+        <div class="alco-stitle">😴 Esta noche: dormir 9 horas</div>
+        <div class="alco-sdesc">El sueño es cuando tu cuerpo repara el daño del alcohol. 9 horas esta noche compensa parcialmente. Apaga todo a las 21:30 si puedes. La hormona del crecimiento (que quema grasa y repara músculo) se libera en las primeras 2 horas de sueño profundo.</div>
+      </div>
+    </div>
+    <div style="background:var(--gd);border:1px solid rgba(0,230,118,0.25);border-radius:var(--rads);padding:12px;font-size:12px;color:var(--g);line-height:1.6;margin-top:4px">
+      <strong>Mensaje estoico:</strong> No eres un fracaso porque tomaste. Eres humano. Lo que defines quién eres es lo que haces DESPUÉS. Hoy sigues el protocolo, mañana vuelves al 100%. Un mal día no destruye 6 días de trabajo. Dos semanas malas seguidas sí. Hoy es el día 1 de nuevo.
+    </div>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="tb-row">
+    <div class="tb-title">Plan <span>30</span> días 🏀</div>
+    <div class="tb-badge" id="today-badge">Cargando...</div>
+  </div>
+  <div class="tb-date" id="today-date"></div>
+</div>
+
+<div class="hero">
+  <div class="hero-row">
+    <div class="av">JB</div>
+    <div>
+      <div class="hero-name">Tu plan — Baloncesto Cusco</div>
+      <div class="hero-sub">Hombre 24 años · 88 kg → 81-82 kg · Desde mañana</div>
+    </div>
+  </div>
+  <div class="stats-g">
+    <div class="stc"><div class="stc-v">88</div><div class="stc-l">kg hoy</div></div>
+    <div class="stc"><div class="stc-v">81-82</div><div class="stc-l">kg meta</div></div>
+    <div class="stc"><div class="stc-v">1,900</div><div class="stc-l">kcal/día</div></div>
+    <div class="stc"><div class="stc-v">5d</div><div class="stc-l">gym/sem</div></div>
+  </div>
+</div>
+
+<div class="ov-wrap">
+  <div class="ov-top"><span id="ov-done">0 de 0 tareas</span><strong id="ov-pct">0%</strong></div>
+  <div class="ov-bar"><div class="ov-fill" id="ov-fill" style="width:0%"></div></div>
+</div>
+
+<nav class="nav">
+  <button class="nb active" onclick="goScreen('hoy',this)" aria-label="Hoy">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Hoy
+  </button>
+  <button class="nb" onclick="goScreen('gym',this)" aria-label="Gym">
+    <svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M3 8h3M18 8h3M3 16h3M18 16h3M6 12h12"/></svg>Gym
+  </button>
+  <button class="nb" onclick="goScreen('nut',this)" aria-label="Nutrición">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M12 6v6l4 2"/></svg>Nutrición
+  </button>
+  <button class="nb" onclick="goScreen('mental',this)" aria-label="Mental">
+    <svg viewBox="0 0 24 24"><path d="M9.5 2A6.5 6.5 0 0 1 16 8.5c0 1.8-.7 3.4-1.9 4.6L21 20l-1 1-6.9-6.9A6.5 6.5 0 1 1 9.5 2z"/></svg>Mental
+  </button>
+  <button class="nb" onclick="goScreen('prog',this)" aria-label="Progreso">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Progreso
+  </button>
+</nav>
+
+<div class="content">
+  <div id="s-hoy" class="screen active"></div>
+  <div id="s-gym" class="screen">
+    <div class="week-tabs" id="gym-wtabs"></div>
+    <div id="gym-list"></div>
+  </div>
+  <div id="s-nut" class="screen">
+    <div class="nut-macro-hero">
+      <div class="nmh-title">🔥 Tus macros diarios</div>
+      <div class="nmh-grid">
+        <div class="nmh-card"><div class="nmh-val" style="color:var(--o)">1,900</div><div class="nmh-lbl">kcal objetivo/día</div></div>
+        <div class="nmh-card"><div class="nmh-val" style="color:var(--bl)">175g</div><div class="nmh-lbl">proteína diaria</div></div>
+        <div class="nmh-card"><div class="nmh-val" style="color:var(--g)">210g</div><div class="nmh-lbl">carbohidratos</div></div>
+        <div class="nmh-card"><div class="nmh-val" style="color:var(--am)">3 L</div><div class="nmh-lbl">agua mínimo/día</div></div>
+      </div>
+    </div>
+    <div class="sec-title"><div class="sec-dot" style="background:var(--bl)"></div>Plan de comidas</div>
+    <div class="meal-card2">
+      <div class="mc2-top"><span class="mc2-name">🌅 6:30am — Desayuno</span><span class="mc2-kcal">~420 kcal</span></div>
+      <div class="mc2-body">
+        <div class="mc2-item">Avena ½ taza seca<span>hervida con agua + canela, sin azúcar</span></div>
+        <div class="mc2-item">3 huevos revueltos<span>1 cda aceite de oliva o spray, sin manteca</span></div>
+        <div class="mc2-item">1 fruta mediana<span>plátano, manzana o naranja de Cusco</span></div>
+        <div class="mc2-item">500ml agua tibia con limón<span>AL despertar, antes de cualquier cosa</span></div>
+        <div class="pills-row"><span class="pill pill-p">35g proteína</span><span class="pill pill-c">50g carbos</span></div>
+        <div class="mc2-tip"><strong>💡 Tip:</strong> Tienes clases a las 7am. Deja los huevos sancochados la noche anterior — así solo los calientas y son 5 min. Sin desayuno = tu cuerpo come músculo y acumula grasa. Obligatorio.</div>
+      </div>
+    </div>
+    <div class="meal-card2">
+      <div class="mc2-top"><span class="mc2-name">☀️ 12:30pm — Almuerzo</span><span class="mc2-kcal">~580 kcal</span></div>
+      <div class="mc2-body">
+        <div class="mc2-item">Pollo a la plancha 200g<span>pechuga o pierna sin piel, sin freír</span></div>
+        <div class="mc2-item">Arroz blanco ¾ taza cocida<span>~150g, sin manteca</span></div>
+        <div class="mc2-item">Ensalada grande<span>lechuga, tomate, zanahoria — con limón y sal</span></div>
+        <div class="mc2-item">Agua con limón<span>OBLIGATORIO — sin gaseosas</span></div>
+        <div class="pills-row"><span class="pill pill-p">48g proteína</span><span class="pill pill-c">70g carbos</span></div>
+        <div class="mc2-tip"><strong>💡 Tip:</strong> Esta es tu comida más grande. Come 30 min ANTES del gym (tienes gym 13:00). No vayas en ayunas ni con el estómago muy lleno. Si en la U no hay opción sana, trae tu comida en tupper.</div>
+      </div>
+    </div>
+    <div class="meal-card2">
+      <div class="mc2-top"><span class="mc2-name">💪 15:00pm — Post Gym</span><span class="mc2-kcal">~320 kcal</span></div>
+      <div class="mc2-body">
+        <div class="mc2-item">4 huevos sancochados<span>sin aceite, solo hervidos 8-10 min</span></div>
+        <div class="mc2-item">1 plátano mediano<span>preferible para recuperación muscular</span></div>
+        <div class="mc2-item">500ml agua<span>inmediatamente post-entrenamiento</span></div>
+        <div class="pills-row"><span class="pill pill-p">28g proteína</span><span class="pill pill-c">25g carbos</span></div>
+        <div class="mc2-tip"><strong>💡 CRÍTICO:</strong> Esta comida es la más importante para no perder músculo. Si no comes proteína en las 2h post-gym, tu cuerpo degrada músculo para recuperarse. Lleva los huevos hervidos de casa.</div>
+      </div>
+    </div>
+    <div class="meal-card2">
+      <div class="mc2-top"><span class="mc2-name">🌙 19:30pm — Cena</span><span class="mc2-kcal">~380 kcal</span></div>
+      <div class="mc2-body">
+        <div class="mc2-item">Proteína 150-180g<span>pollo, atún en lata, huevos o carne magra</span></div>
+        <div class="mc2-item">Verduras salteadas ilimitado<span>brócoli, espinaca, zanahoria, zapallo</span></div>
+        <div class="mc2-item">Ensalada grande<span>con limón y sal — sin mayonesa</span></div>
+        <div style="margin-top:6px;padding:6px 10px;background:var(--rd);border-radius:6px;font-size:11px;color:var(--r)">✗ Sin arroz · Sin papa · Sin pan · Sin fideos en la noche</div>
+        <div class="pills-row"><span class="pill pill-p">38g proteína</span><span class="pill pill-no">0 carbos</span></div>
+        <div class="mc2-tip"><strong>💡 Tip:</strong> Tienes clases hasta las 22:00. Lleva tu cena en tupper. Los carbos en la noche se almacenan como grasa porque no los quemas durmiendo. La proteína y verduras no engordan de noche.</div>
+      </div>
+    </div>
+    <div class="sec-title"><div class="sec-dot" style="background:var(--r)"></div>Eliminar 30 días completos</div>
+    <div class="elim-card">
+      <div class="elim-title">✗ Fuera del plan</div>
+      <div class="elim-row"><div class="ex-cross">✗</div><div style="flex:1"><div class="er-name">Gaseosas (Inca Kola, Coca-Cola, Sprite)</div><div class="er-why">200-300 kcal vacías · sube insulina · retiene grasa</div></div><div class="er-rep">→ Agua + limón</div></div>
+      <div class="elim-row"><div class="ex-cross">✗</div><div style="flex:1"><div class="er-name">Pan blanco y marraquetas</div><div class="er-why">sube glucosa rápido · almacena grasa abdominal</div></div><div class="er-rep">→ Avena</div></div>
+      <div class="elim-row"><div class="ex-cross">✗</div><div style="flex:1"><div class="er-name">Frituras (pollo frito, papas fritas)</div><div class="er-why">triplica las calorías del alimento original</div></div><div class="er-rep">→ Plancha/horno</div></div>
+      <div class="elim-row"><div class="ex-cross">✗</div><div style="flex:1"><div class="er-name">Azúcar en café, té o jugos</div><div class="er-why">100-200 kcal invisibles por día</div></div><div class="er-rep">→ Stevia</div></div>
+      <div class="elim-row"><div class="ex-cross">✗</div><div style="flex:1"><div class="er-name">Snacks chatarra (chizitos, chocolates)</div><div class="er-why">200-400 kcal sin ningún nutriente útil</div></div><div class="er-rep">→ Maní s/sal</div></div>
+      <div class="elim-row"><div class="ex-cross">✗</div><div style="flex:1"><div class="er-name">Alcohol (cero este mes)</div><div class="er-why">bloquea quema de grasa 24-48h · 7 kcal/g</div></div><div class="er-rep">→ Agua c/gas</div></div>
+    </div>
+    <button class="alco-btn" onclick="document.getElementById('alco-modal').classList.add('open')">🍺 Tomé alcohol anoche — ¿Qué hago ahora?</button>
+  </div>
+  <div id="s-mental" class="screen">
+    <div class="mantra-box"><div class="mb-lbl">Tu mantra diario</div><div class="mb-text">"Controlo lo que como, controlo cómo entreno. Todo lo demás no depende de mí."</div></div>
+    <div class="mantra-box"><div class="mb-lbl">Marco Aurelio</div><div class="mb-text">"No sufras por lo imaginario. No sufras por el pasado. Solo actúa en el presente."</div><div class="mb-auth">— Marco Aurelio, Meditaciones</div></div>
+    <div class="sec-title"><div class="sec-dot" style="background:var(--am)"></div>3 crisis que vas a enfrentar</div>
+    <div class="crisis-c"><div class="cc-head"><div class="cc-n">1</div><div class="cc-title">Días 3-5: "No veo resultados"</div></div><div class="cc-body"><div class="cc-prob">"Llevo 4 días y no cambió nada..."</div><div class="cc-sol">Normal. Tu cuerpo ajusta hormonas, vacía glucógeno, elimina inflamación. Los resultados visibles empiezan semana 2. <strong style="color:var(--g)">Mide el proceso: ¿fui al gym? ¿comí bien? Si sí, el peso bajará.</strong></div></div></div>
+    <div class="crisis-c"><div class="cc-head"><div class="cc-n">2</div><div class="cc-title">Fin de semana: "Solo una cerveza"</div></div><div class="cc-body"><div class="cc-prob">"Solo una no importa, mañana compenso..."</div><div class="cc-sol">Una noche borra 3-4 días de trabajo. <strong style="color:var(--g)">Solución: agua con gas + limón en vaso de vidrio. Nadie nota la diferencia. Si igual tomas, usa el protocolo de recuperación en la pestaña Nutrición.</strong></div></div></div>
+    <div class="crisis-c"><div class="cc-head"><div class="cc-n">3</div><div class="cc-title">Semana 2: "Tengo mucha hambre"</div></div><div class="cc-body"><div class="cc-prob">"Estoy comiendo bien pero sigo con hambre..."</div><div class="cc-sol">El 60% del hambre primeras 2 semanas es deshidratación disfrazada. <strong style="color:var(--g)">Protocolo: 1) Toma 500ml agua. 2) Espera 10 min. 3) Si persiste come 2 huevos o atún. Nunca azúcar.</strong></div></div></div>
+    <div class="sec-title"><div class="sec-dot" style="background:var(--g)"></div>3 reglas estoicas irrompibles</div>
+    <div class="rule-card2"><div class="rc2-n">01</div><div><div class="rc2-title">El día siguiente siempre es nuevo</div><div class="rc2-text">Si fallas: sin drama, sin culpa. Al día siguiente vuelves al plan. Un mal día no destruye semanas de trabajo. Dos semanas malas seguidas sí.</div></div></div>
+    <div class="rule-card2"><div class="rc2-n">02</div><div><div class="rc2-title">Mide procesos, no resultados</div><div class="rc2-text">Pésate solo los lunes en ayunas. Mide: ¿gym 5 días? ¿comí bien 6/7? ¿dormí 7h? Si sí a los 3 → el peso BAJARÁ. Garantizado.</div></div></div>
+    <div class="rule-card2"><div class="rc2-n">03</div><div><div class="rc2-title">Tu identidad primero</div><div class="rc2-text">Di: "soy un jugador de básquet que cuida su cuerpo". Las acciones siguen a la identidad. Cuando te ofrezcan chatarra: "no quiero, no es mi plan".</div></div></div>
+    <div class="sec-title"><div class="sec-dot" style="background:var(--bl)"></div>Proyección realista</div>
+    <div class="proj-table">
+      <div class="pt-row"><div><div class="pt-week">Semana 1</div><div class="pt-note">Agua e inflamación eliminada · Ropa más suelta</div></div><div class="pt-kg">85-86 kg</div></div>
+      <div class="pt-row"><div><div class="pt-week">Semana 2</div><div class="pt-note">Grasa real quemándose · Más energía en cancha</div></div><div class="pt-kg">84-85 kg</div></div>
+      <div class="pt-row"><div><div class="pt-week">Semana 3</div><div class="pt-note">Explosividad notablemente mejor</div></div><div class="pt-kg">83-84 kg</div></div>
+      <div class="pt-row final"><div><div class="pt-week">Semana 4 — META 🏆</div><div class="pt-note">Rendimiento transformado</div></div><div class="pt-kg">81-82 kg</div></div>
+    </div>
+    <div class="mcheck-card">
+      <div class="mc-title">✅ Checklist semanal de éxito</div>
+      <div class="mc-wtabs" id="mc-wtabs"></div>
+      <div id="mc-tasks"></div>
+    </div>
+    <button class="alco-btn" onclick="document.getElementById('alco-modal').classList.add('open')">🍺 Tomé alcohol anoche — Protocolo de recuperación</button>
+  </div>
+  <div id="s-prog" class="screen">
+    <div class="ph-card">
+      <div class="ph-title">Tu avance general</div>
+      <div class="ph-sub" id="ph-sub">0 de 0 tareas</div>
+      <div class="ph-bar"><div class="ph-fill" id="ph-fill" style="width:0%"></div></div>
+      <div class="ph-pct" id="ph-pct">0%</div>
+    </div>
+    <div id="prog-weeks"></div>
+    <button class="alco-btn" style="margin-top:8px" onclick="document.getElementById('alco-modal').classList.add('open')">🍺 Tomé alcohol — ¿Qué hago para no perder el progreso?</button>
+  </div>
+</div>
+
+<script>
+const START_DATE = new Date();
+START_DATE.setDate(START_DATE.getDate() + 1);
+START_DATE.setHours(0,0,0,0);
+
+const EX_DATA = {
+  'sentadilla': {
+    title:'Sentadilla libre',sets:'4 series × 15 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Squat_to_parallel.jpg/320px-Squat_to_parallel.jpg',
+    muscle:'Cuádriceps (parte delantera del muslo), glúteos, isquiotibiales, pantorrillas. Ejercicio rey para piernas.',
+    steps:['Párate con pies a ancho de hombros, puntas ligeramente hacia afuera','Baja como si fueras a sentarte en una silla — espalda recta, pecho arriba','Baja hasta que muslos queden paralelos al piso (90 grados en rodillas)','Empuja el suelo con los talones para subir — no las puntas','Respira: inhala bajando, exhala subiendo'],
+    tip:'💡 Tip básquet: la sentadilla mejora directamente tu salto vertical. Si la máquina Smith está disponible úsala para aprender la técnica.'
+  },
+  'prensa': {
+    title:'Prensa de piernas',sets:'4 series × 15 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Leg_press.jpg/320px-Leg_press.jpg',
+    muscle:'Cuádriceps, glúteos e isquiotibiales. Más segura que la sentadilla para aprender, mismo beneficio.',
+    steps:['Siéntate en la máquina con espalda pegada al respaldo','Coloca los pies a ancho de caderas en la plataforma, pies paralelos','Suelta los seguros y baja lentamente doblando rodillas hacia el pecho','Baja hasta 90 grados — no más, no menos','Empuja parejo con ambos pies para subir — no solo con las puntas'],
+    tip:'💡 Si no sabes cómo ajustar la máquina, pide al instructor del gym que te enseñe la primera vez.'
+  },
+  'estocadas': {
+    title:'Estocadas caminando',sets:'3 series × 12 repeticiones por pierna · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Lunges.jpg/320px-Lunges.jpg',
+    muscle:'Cuádriceps, glúteos, isquiotibiales y estabilizadores. Fundamental para cambios de dirección en básquet.',
+    steps:['Párate derecho con manos en caderas o con mancuernas livianas','Da un paso largo hacia adelante con el pie derecho','Baja la rodilla izquierda hacia el piso — sin tocarlo','Rodilla delantera no debe pasar la punta del pie','Empuja con el pie delantero para traer el pie trasero hacia adelante y alternar'],
+    tip:'💡 Este ejercicio mejora directamente tus cortes y cambios de dirección en la cancha.'
+  },
+  'curl-femoral': {
+    title:'Curl femoral en máquina',sets:'3 series × 15 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lying_Leg_Curls.jpg/320px-Lying_Leg_Curls.jpg',
+    muscle:'Isquiotibiales (parte trasera del muslo). Balancean el trabajo de cuádriceps y previenen lesiones de rodilla.',
+    steps:['Acuéstate boca abajo en la máquina, tobillo bajo la almohadilla','Ajusta la almohadilla para que esté justo sobre el tobillo','Dobla las rodillas llevando los talones hacia los glúteos','Contrae fuerte arriba — pausa 1 segundo','Baja lentamente (3 segundos bajando — el tiempo lento es donde crece el músculo)'],
+    tip:'💡 Los isquios débiles son la causa #1 de lesiones en jugadores de básquet. No los saltes.'
+  },
+  'pantorrillas': {
+    title:'Elevación de pantorrillas',sets:'4 series × 20 repeticiones · Descanso 45 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Standing_calf_raises.jpg/320px-Standing_calf_raises.jpg',
+    muscle:'Gastrocnemio y sóleo (pantorrillas). Mejoran tus saltos verticales y la potencia de arranque en básquet.',
+    steps:['Párate en el borde de un escalón o plataforma con talones al aire','También puedes hacerlo en el suelo plano con mayor peso','Sube lo más alto posible en las puntas de los pies','Mantén 1 segundo arriba apretando las pantorrillas fuerte','Baja lentamente hasta que el talón quede por debajo del escalón'],
+    tip:'💡 Pantorrillas fuertes = más altura en el salto. Imprescindible para básquet.'
+  },
+  'press-banca': {
+    title:'Press de banca (pecho)',sets:'4 series × 12 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Bench_press_2.jpg/320px-Bench_press_2.jpg',
+    muscle:'Pectoral mayor (pecho), deltoides anterior (hombro frontal) y tríceps. Fuerza de empuje superior.',
+    steps:['Acuéstate en el banco, ojos debajo de la barra o mancuernas alineadas al pecho','Agarra la barra un poco más ancho que los hombros','Baja controlado al pecho — codos a 45 grados del cuerpo (no totalmente abiertos)','Toca levemente el pecho y empuja hacia arriba','Nunca bloquees los codos completamente arriba — mantén tensión'],
+    tip:'💡 Si no tienes compañero para el banco libre, usa la máquina de pecho — es igual de efectiva y más segura.'
+  },
+  'press-militar': {
+    title:'Press militar con mancuernas',sets:'4 series × 12 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Seated-dumbbell-shoulder-press-1.jpg/320px-Seated-dumbbell-shoulder-press-1.jpg',
+    muscle:'Deltoides (hombros), tríceps y trapecio superior. Importante para la mecánica de lanzamiento en básquet.',
+    steps:['Siéntate en banco con respaldo o banco sin respaldo manteniendo core activo','Sostén mancuernas a altura de hombros, codos a 90 grados','Empuja hacia arriba hasta casi extender los brazos — sin bloquear codos','Baja controlado de regreso a la posición inicial','Espalda recta durante todo el movimiento — no arquees'],
+    tip:'💡 Hombros fuertes mejoran tu pase y tu tiro. Pero no abuses del peso — los hombros son articulaciones delicadas.'
+  },
+  'elevaciones-laterales': {
+    title:'Elevaciones laterales',sets:'3 series × 15 repeticiones · Descanso 45 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Lateral-raises-1.jpg/320px-Lateral-raises-1.jpg',
+    muscle:'Deltoides medio (hombros). Da anchura a los hombros y estabilidad en los movimientos de básquet.',
+    steps:['Párate con mancuernas ligeras a los costados — pesos pequeños, este ejercicio es engañoso','Levanta ambos brazos hacia los lados hasta llegar a altura de hombros','Codos ligeramente doblados durante todo el movimiento','Baja lentamente — 2-3 segundos bajando','Truco: imagina que llevas agua en cada brazo y no quieres derramarla'],
+    tip:'💡 Usa peso liviano. Con 5-8kg es suficiente para empezar. La forma importa más que el peso aquí.'
+  },
+  'jalon': {
+    title:'Jalón al pecho (polea alta)',sets:'4 series × 12 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lat_pull_down.jpg/320px-Lat_pull_down.jpg',
+    muscle:'Dorsal ancho (espalda), bíceps, romboides. Es el equivalente a hacer dominadas para quienes no pueden aún.',
+    steps:['Siéntate en la máquina, muslos bajo las almohadillas para fijarte','Agarra la barra un poco más ancho que los hombros — palmas hacia adelante','Inclínate levemente hacia atrás (10-15 grados) — no exageres','Jala la barra hacia la parte superior del pecho apretando los codos hacia el cuerpo','Sube controlado — no dejes que la barra te "jale" hacia arriba'],
+    tip:'💡 Piensa en "meter los codos a los bolsillos del pantalón" — eso activa el dorsal correctamente.'
+  },
+  'remo': {
+    title:'Remo con mancuerna',sets:'4 series × 12 repeticiones por lado · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Dumbbell-bent-over-row-1.jpg/320px-Dumbbell-bent-over-row-1.jpg',
+    muscle:'Dorsal ancho, romboides, bíceps. La espalda fuerte es la base de toda la fuerza en el deporte.',
+    steps:['Apoya la rodilla y mano del mismo lado en un banco plano','La otra pierna en el suelo, espalda plana paralela al suelo','Con la mano libre sostén la mancuerna dejando colgar el brazo','Jala la mancuerna hacia la cadera — codo pegado al cuerpo','Baja controlado — el músculo crece más en la bajada que en la subida'],
+    tip:'💡 Imagina que estás "arrancando un motor" — ese movimiento es exactamente el del remo correcto.'
+  },
+  'curl-biceps': {
+    title:'Curl de bíceps con barra',sets:'4 series × 12 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Bicep_curl_bw_2.jpg/320px-Bicep_curl_bw_2.jpg',
+    muscle:'Bíceps braquial y braquial anterior. Fuerza de agarre y tracción — importante para rebotes y defensa.',
+    steps:['Párate con barra con los brazos extendidos, palmas hacia afuera','Codos pegados a los costados del cuerpo — no los muevas durante el ejercicio','Dobla los codos subiendo la barra hacia los hombros','Contrae fuerte arriba — pausa 1 segundo','Baja lentamente en 3 segundos — aquí es donde más crece el bíceps'],
+    tip:'💡 El error más común: mover los codos hacia adelante para "ayudar". Si haces eso, el ejercicio pierde el 50% de su efectividad.'
+  },
+  'plancha': {
+    title:'Plancha frontal (plank)',sets:'4 series × 45 segundos · Descanso 45 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Plank_pose.jpg/320px-Plank_pose.jpg',
+    muscle:'Core completo (abdomen, oblicuos, espalda baja, glúteos). La base de toda estabilidad atlética.',
+    steps:['Apoya antebrazos y puntas de los pies en el suelo','Cuerpo recto de cabeza a talones — sin hundir las caderas ni levantarlas','Activa el abdomen como si fueras a recibir un golpe','Mira al suelo, cuello recto — no mires adelante','Respira normalmente — no aguantes la respiración los 45 seg'],
+    tip:'💡 Un core fuerte mejora tu equilibrio en defensa, tu potencia en el tiro y previene lesiones de espalda baja.'
+  },
+  'peso-muerto': {
+    title:'Peso muerto rumano',sets:'4 series × 12 repeticiones · Descanso 75 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Romanian_deadlift.jpg/320px-Romanian_deadlift.jpg',
+    muscle:'Isquiotibiales, glúteos y espalda baja. Una de las mejores combinaciones posibles para explosividad atlética.',
+    steps:['Párate con barra o mancuernas frente a ti — agarra a ancho de caderas','Piernas casi rectas — ligera flexión de rodillas, no sentadilla','Inclínate hacia adelante empujando las caderas hacia atrás','Baja la barra deslizándola por las piernas hasta sentir estiramiento en isquios','Empuja caderas hacia adelante para subir — no te endereces solo con espalda'],
+    tip:'💡 Siente el estiramiento en la parte trasera de los muslos — si no lo sientes, no estás haciendo el ejercicio correctamente.'
+  },
+  'box-jumps': {
+    title:'Box jumps (saltos al cajón)',sets:'4 series × 10 saltos · Descanso 90 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Box_jump.jpg/320px-Box_jump.jpg',
+    muscle:'Cuádriceps, glúteos, pantorrillas, sistema nervioso. Explosividad pura — el ejercicio más específico para básquet.',
+    steps:['Párate frente a un cajón o plataforma estable (30-50 cm altura)','Flexiona levemente las rodillas y balancea brazos hacia atrás','Salta explosivamente hacia el cajón — brazos hacia adelante-arriba','Aterriza suavemente con ambos pies en el cajón, rodillas dobladas','Baja de costado o caminando — nunca saltar hacia atrás'],
+    tip:'💡 Este es el ejercicio más directo para mejorar tu salto vertical en básquet. Hazlo cuando estés fresco — al inicio de la sesión o después del calentamiento.'
+  },
+  'burpees': {
+    title:'Burpees',sets:'5 rondas × 10 repeticiones (parte del circuito)',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Burpee.png/320px-Burpee.png',
+    muscle:'Full body: pecho, core, cuádriceps, glúteos, cardio. El ejercicio más completo y más duro del plan.',
+    steps:['Párate derecho — esta es la posición de inicio','Agáchate y apoya las manos en el suelo frente a los pies','Salta los pies hacia atrás quedando en posición de plancha','Haz una flexión (o toca el pecho al suelo si no puedes)','Salta los pies hacia las manos y salta verticalmente con brazos arriba'],
+    tip:'💡 Si los burpees son demasiado intensos al inicio, elimina el salto y solo haz la parte de abajo-arriba caminando. Aumenta el nivel semana a semana.'
+  },
+  'fondos-triceps': {
+    title:'Fondos de tríceps',sets:'4 series × 12 repeticiones · Descanso 60 seg',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tricep-dip.jpg/320px-Tricep-dip.jpg',
+    muscle:'Tríceps braquial (parte trasera del brazo). Esencial para el tiro en suspensión y los pases.',
+    steps:['Apoya las manos en el borde de un banco con dedos hacia adelante','Pies en el suelo extendidos o doblados según tu nivel','Baja el cuerpo doblando los codos hacia atrás (no hacia los lados)','Baja hasta que los codos estén a 90 grados — no más','Empuja con los brazos para subir — sin usar el impulso de las piernas'],
+    tip:'💡 Si tienes poleas en el gym, la extensión de tríceps en polea es más segura para las articulaciones del codo.'
+  },
+};
+
+const DAYS_DATA = [
+  {n:'Martes',t:'gym',color:'#448aff',h:'Gym — Pecho + Hombros',sched:'9:00am',sections:[
+    {g:'Calentamiento — 5 min',tasks:[{name:'Bicicleta estática 5 min + movilidad de hombros (círculos con brazos)',ex:null}]},
+    {g:'Pecho + Hombros — 45 min',tasks:[
+      {name:'Press de banca o máquina de pecho — 4×12',ex:'press-banca'},
+      {name:'Aperturas con mancuernas en banco plano — 3×15',ex:null},
+      {name:'Press militar con mancuernas sentado — 4×12',ex:'press-militar'},
+      {name:'Elevaciones laterales con mancuernas — 3×15',ex:'elevaciones-laterales'},
+      {name:'Plancha frontal — 4×45 segundos',ex:'plancha'},
+    ]},
+    {g:'Cardio — 25 min',tasks:[{name:'Bicicleta estática 25 min ritmo moderado (puedes hablar pero te fatigas)',ex:null}]},
+    {g:'Hábitos del día',tasks:[
+      {name:'Desayuno antes de las 7am (tienes clase a las 7)',ex:null},
+      {name:'3 litros de agua durante el día',ex:null},
+      {name:'Sin gaseosas — agua con limón',ex:null},
+      {name:'Almuerzo completo antes del gym (12:30)',ex:null},
+      {name:'Post-gym: 4 huevos + fruta antes de las 15:30',ex:null},
+    ]},
+  ]},
+  {n:'Miércoles',t:'gym',color:'#448aff',h:'Gym — Espalda + Bíceps',sched:'13:00pm',sections:[
+    {g:'Calentamiento — 10 min',tasks:[{name:'10 min trote suave en cinta + movilidad de espalda',ex:null}]},
+    {g:'Espalda + Bíceps — 45 min',tasks:[
+      {name:'Jalón al pecho (polea alta) — 4×12',ex:'jalon'},
+      {name:'Remo con mancuerna un brazo — 4×12 cada lado',ex:'remo'},
+      {name:'Pull-over con mancuerna — 3×15',ex:null},
+      {name:'Curl de bíceps con barra — 4×12',ex:'curl-biceps'},
+      {name:'Curl martillo con mancuernas — 3×12',ex:null},
+    ]},
+    {g:'HIIT — 20 min',tasks:[
+      {name:'Sprint 40 seg / Pausa 20 seg × 10 rondas en cinta o pista',ex:null},
+      {name:'Caminata enfriamiento 10 min — obligatorio',ex:null},
+    ]},
+    {g:'Hábitos del día',tasks:[
+      {name:'Desayuno completo 6:30am',ex:null},
+      {name:'3 litros de agua',ex:null},
+      {name:'Cena: solo proteína + verduras, sin carbos',ex:null},
+    ]},
+  ]},
+  {n:'Jueves',t:'gym',color:'#448aff',h:'Gym — Piernas + Explosividad',sched:'13:00pm',sections:[
+    {g:'Calentamiento — 10 min',tasks:[{name:'Movilidad articular completa: tobillos, rodillas, caderas, hombros',ex:null}]},
+    {g:'Piernas + Fuerza — 45 min',tasks:[
+      {name:'Peso muerto rumano — 4×12',ex:'peso-muerto'},
+      {name:'Sentadilla sumo (pies bien abiertos) — 3×15',ex:'sentadilla'},
+      {name:'Prensa de piernas — 4×15',ex:'prensa'},
+      {name:'Fondos de tríceps — 4×12',ex:'fondos-triceps'},
+      {name:'Extensión de tríceps en polea — 4×15',ex:null},
+    ]},
+    {g:'Específico básquet — 20 min',tasks:[
+      {name:'Box jumps al cajón — 4×10 saltos explosivos',ex:'box-jumps'},
+      {name:'Sprints de cancha: 5 repeticiones largo completo ida y vuelta',ex:null},
+      {name:'Saltos verticales máximos: 3×10',ex:null},
+    ]},
+    {g:'Hábitos del día',tasks:[
+      {name:'3 litros de agua',ex:null},
+      {name:'Dormir mínimo 7.5 horas esta noche (recuperación piernas)',ex:null},
+    ]},
+  ]},
+  {n:'Viernes',t:'hiit',color:'#ff6d00',h:'Full Body + HIIT',sched:'13:00pm',sections:[
+    {g:'Calentamiento — 5 min',tasks:[{name:'5 min salto de cuerda o trote + activación general',ex:null}]},
+    {g:'Circuito Full Body — 5 rondas',tasks:[
+      {name:'Sentadilla con salto × 15 reps',ex:'sentadilla'},
+      {name:'Press con mancuernas de pie × 12 reps',ex:'press-militar'},
+      {name:'Remo inclinado con mancuernas × 12 reps',ex:'remo'},
+      {name:'Plancha frontal × 40 segundos',ex:'plancha'},
+      {name:'Burpees × 10 reps',ex:'burpees'},
+    ]},
+    {g:'HIIT Final — 20 min',tasks:[
+      {name:'Sprint 30 seg / Pausa 30 seg × 10 rondas',ex:null},
+      {name:'Enfriamiento: 10 min caminata + estiramientos',ex:null},
+    ]},
+    {g:'Hábitos — fin de semana',tasks:[
+      {name:'3 litros de agua hoy',ex:null},
+      {name:'DECISIÓN: recuerda que 1 noche de trago = 3-4 días borrados',ex:null},
+      {name:'Si hay reunión: agua con gas + limón en vaso de vidrio',ex:null},
+    ]},
+  ]},
+  {n:'Sábado',t:'basket',color:'#00e676',h:'🏀 Básquet — Cardio Natural',sched:'Mañana',sections:[
+    {g:'Pre-juego',tasks:[{name:'Calentamiento dinámico 10 min (no estático — movilidad activa)',ex:null}]},
+    {g:'En la cancha',tasks:[
+      {name:'Juego o práctica intensa: mínimo 60 minutos continuos',ex:null},
+      {name:'Hidratación: agua cada 20 minutos durante el juego',ex:null},
+      {name:'Post-juego: proteína en los 30 min siguientes (4 huevos o atún)',ex:null},
+    ]},
+    {g:'Hábitos del día',tasks:[
+      {name:'3 litros de agua mínimo (más si sudas mucho)',ex:null},
+      {name:'ALCOHOL: 30 días sin = llegas a 81kg / con alcohol = llegas a 85kg',ex:null},
+      {name:'Dormir antes de las 23:30',ex:null},
+    ]},
+  ]},
+  {n:'Domingo',t:'rest',color:'#888780',h:'Descanso Activo',sched:'Mañana',sections:[
+    {g:'Descanso activo',tasks:[
+      {name:'Caminata 40-50 minutos a ritmo suave (no correr)',ex:null},
+      {name:'Estiramientos generales 15-20 minutos',ex:null},
+    ]},
+    {g:'Preparación semana siguiente',tasks:[
+      {name:'Revisar y marcar progreso de la semana',ex:null},
+      {name:'Preparar comidas del lunes: hervir huevos, cocinar arroz',ex:null},
+      {name:'Dejar ropa de gym lista para el lunes',ex:null},
+      {name:'Pesarte en ayunas — anotar resultado',ex:null},
+    ]},
+    {g:'Hábitos del día',tasks:[
+      {name:'3 litros de agua',ex:null},
+      {name:'Respetar las 4 comidas del plan',ex:null},
+      {name:'Dormir mínimo 8 horas esta noche',ex:null},
+    ]},
+  ]},
+  {n:'Lunes',t:'gym',color:'#448aff',h:'Gym — Piernas + HIIT',sched:'13:00pm',sections:[
+    {g:'Calentamiento — 10 min',tasks:[{name:'10 min trote suave + activación de rodillas y tobillos',ex:null}]},
+    {g:'Piernas — 50 min',tasks:[
+      {name:'Sentadilla libre o en máquina — 4×15',ex:'sentadilla'},
+      {name:'Prensa de piernas — 4×15',ex:'prensa'},
+      {name:'Estocadas caminando — 3×12 por pierna',ex:'estocadas'},
+      {name:'Extensión de cuádriceps en máquina — 3×15',ex:null},
+      {name:'Curl femoral en máquina — 3×15',ex:'curl-femoral'},
+      {name:'Pantorrillas de pie — 4×20',ex:'pantorrillas'},
+    ]},
+    {g:'HIIT — 20 min',tasks:[
+      {name:'Sprint 30 seg / Pausa 30 seg × 12 rondas',ex:null},
+      {name:'Caminata enfriamiento 10 min',ex:null},
+    ]},
+    {g:'Hábitos del día',tasks:[
+      {name:'Desayuno completo 6:30am',ex:null},
+      {name:'3 litros de agua',ex:null},
+      {name:'Post-gym: proteína en los 30 min después',ex:null},
+      {name:'En cama antes de las 23:00',ex:null},
+    ]},
+  ]},
+];
+
+const MENTAL_CHK=['Fui al gym los 5 días programados','Comí bien 6 de 7 días sin trampa','Dormí 7+ horas la mayoría de noches','Tomé 3L de agua cada día','Evité el alcohol completamente','Hice el desayuno todos los días','No me salté ninguna comida del plan'];
+
+const ST={};
+try{const r=localStorage.getItem('bk30_v4');if(r)Object.assign(ST,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem('bk30_v4',JSON.stringify(ST));}catch(e){}}
+
+function key(w,d,g,t){return`w${w}d${d}g${g}t${t}`}
+function mkey(w,i){return`m${w}i${i}`}
+
+function totalTasks(){
+  let n=0;
+  for(let w=1;w<=4;w++){DAYS_DATA.forEach(d=>d.sections.forEach(s=>n+=s.tasks.length));n+=MENTAL_CHK.length;}
+  return n;
+}
+function doneTasks(){return Object.values(ST).filter(Boolean).length}
+
+function updateOverall(){
+  const tot=totalTasks(),done=doneTasks();
+  const pct=tot>0?Math.round((done/tot)*100):0;
+  document.getElementById('ov-fill').style.width=pct+'%';
+  document.getElementById('ov-pct').textContent=pct+'%';
+  document.getElementById('ov-done').textContent=done+' de '+tot+' tareas';
+  const pf=document.getElementById('ph-fill');if(pf){pf.style.width=pct+'%';}
+  const pp=document.getElementById('ph-pct');if(pp)pp.textContent=pct+'%';
+  const ps=document.getElementById('ph-sub');if(ps)ps.textContent=done+' de '+tot+' tareas completadas';
+}
+
+let cw=1, openDays={}, cmcw=1;
+
+function toggle(k,el){
+  ST[k]=!ST[k];
+  el.classList.toggle('on',ST[k]);
+  const lbl=el.nextElementSibling;
+  if(lbl)lbl.classList.toggle('done',ST[k]);
+  save();updateOverall();updateMiniProgs();updateProgCards();
+  renderTodayScreen();
+}
+
+function updateMiniProgs(){
+  for(let w=1;w<=4;w++){
+    DAYS_DATA.forEach((d,di)=>{
+      const fill=document.getElementById(`mf-${w}-${di}`);
+      const txt=document.getElementById(`mt-${w}-${di}`);
+      if(!fill)return;
+      const total=d.sections.reduce((a,s)=>a+s.tasks.length,0);
+      const done=d.sections.reduce((a,s,gi)=>a+s.tasks.filter((_,ti)=>ST[key(w,di,gi,ti)]).length,0);
+      fill.style.width=Math.round((done/total)*100)+'%';
+      txt.textContent=done+'/'+total;
+    });
+  }
+}
+
+function showExModal(exKey){
+  const ex=EX_DATA[exKey];if(!ex)return;
+  document.getElementById('m-img').src=ex.img;
+  document.getElementById('m-img').style.display='block';
+  document.getElementById('m-fallback').style.display='none';
+  document.getElementById('m-title').textContent=ex.title;
+  document.getElementById('m-sets').textContent=ex.sets;
+  document.getElementById('m-muscle').textContent=ex.muscle;
+  document.getElementById('m-tip').textContent=ex.tip;
+  const sl=document.getElementById('m-steps');sl.innerHTML='';
+  ex.steps.forEach((s,i)=>{const li=document.createElement('li');li.setAttribute('data-n',i+1);li.textContent=s;sl.appendChild(li);});
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e){if(e.target.id==='modal')closeModalBtn();}
+function closeModalBtn(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function closeAlcoModal(e){if(e.target.id==='alco-modal')document.getElementById('alco-modal').classList.remove('open');}
+
+function renderGymWeek(w){
+  const list=document.getElementById('gym-list');list.innerHTML='';
+  DAYS_DATA.forEach((d,di)=>{
+    const total=d.sections.reduce((a,s)=>a+s.tasks.length,0);
+    const done=d.sections.reduce((a,s,gi)=>a+s.tasks.filter((_,ti)=>ST[key(w,di,gi,ti)]).length,0);
+    const pct=Math.round((done/total)*100);
+    const isOpen=openDays[`${w}-${di}`];
+    const card=document.createElement('div');card.className='card';
+    const typeMap={gym:'Fuerza + HIIT',basket:'Básquet 60-90 min',hiit:'Full Body + HIIT',rest:'Descanso activo'};
+    card.innerHTML=`
+    <div class="card-head" onclick="toggleDay(${w},${di},this)">
+      <div class="ch-left">
+        <div class="cd" style="background:${d.color}"></div>
+        <div>
+          <div class="ch-title">${d.n}</div>
+          <div class="ch-sub">${d.h} · ${d.sched}</div>
+        </div>
+      </div>
+      <div class="ch-right">
+        <span class="mprog" id="mt-${w}-${di}">${done}/${total}</span>
+        <div class="mbar"><div class="mbar-f" id="mf-${w}-${di}" style="width:${pct}%;background:${d.color}"></div></div>
+        <span class="chev ${isOpen?'open':''}">›</span>
+      </div>
+    </div>
+    <div class="card-body" id="db-${w}-${di}" style="display:${isOpen?'block':'none'}">
+      ${d.sections.map((s,gi)=>`
+        <div class="sec-lbl">${s.g}</div>
+        ${s.tasks.map((t,ti)=>{
+          const k=key(w,di,gi,ti);
+          const hasEx=t.ex&&EX_DATA[t.ex];
+          return`<div class="ex-item">
+            <div class="chkbox ${ST[k]?'on':''}" onclick="toggle('${k}',this)"></div>
+            <div class="ex-content">
+              <div class="ex-name ${ST[k]?'done':''}">${t.name}</div>
+              ${hasEx?`<div class="ex-detail" style="color:var(--g);cursor:pointer" onclick="showExModal('${t.ex}')">Ver imagen y técnica →</div>`:''}
+            </div>
+            ${hasEx?`<div class="ex-img-btn" onclick="showExModal('${t.ex}')"><img src="${EX_DATA[t.ex].img}" alt="${t.name}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=no-img>💪</span>'"></div>`:''}
+          </div>`;
+        }).join('')}
+      `).join('')}
+    </div>`;
+    list.appendChild(card);
+  });
+}
+
+function toggleDay(w,di,headEl){
+  const k=`${w}-${di}`;openDays[k]=!openDays[k];
+  document.getElementById(`db-${w}-${di}`).style.display=openDays[k]?'block':'none';
+  headEl.querySelector('.chev').classList.toggle('open',openDays[k]);
+}
+
+function switchGymWeek(w){
+  cw=w;
+  document.querySelectorAll('.wtab').forEach((b,i)=>b.classList.toggle('active',i===w-1));
+  renderGymWeek(w);updateMiniProgs();
+}
+
+function renderTodayScreen(){
+  const now=new Date();
+  const dayOfWeek=now.getDay();
+  const map=[6,0,1,2,3,4,5];
+  const di=map[dayOfWeek];
+  const d=DAYS_DATA[di];
+  const total=d.sections.reduce((a,s)=>a+s.tasks.length,0);
+  const done=d.sections.reduce((a,s,gi)=>a+s.tasks.filter((_,ti)=>ST[key(cw,di,gi,ti)]).length,0);
+  const pct=total>0?Math.round((done/total)*100):0;
+  const dnames=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const months=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  document.getElementById('today-badge').textContent='Hoy: '+d.n;
+  document.getElementById('today-date').textContent=dnames[dayOfWeek]+' '+now.getDate()+' de '+months[now.getMonth()]+' · Semana '+cw;
+  const wk=new Date(START_DATE);
+  const daysSinceStart=Math.floor((now-wk)/(1000*60*60*24));
+  const dispWeek=Math.max(1,Math.min(4,Math.floor(daysSinceStart/7)+1));
+  const s=document.getElementById('s-hoy');
+  s.innerHTML=`
+  <div class="today-hero">
+    <div class="th-label">Hoy · ${dnames[dayOfWeek]} · Semana ${dispWeek}</div>
+    <div class="th-title">${d.n} — ${d.h}</div>
+    <div class="th-sub">${d.sched} · ${done} de ${total} tareas</div>
+    <div class="th-pct">${pct}<span>% listo</span></div>
+  </div>
+  <div class="meal-mini">
+    <div class="mm-title">🍽️ Comidas de hoy</div>
+    <div class="mm-row"><div class="mm-time">6:30am</div><div class="mm-food">Avena + 3 huevos revueltos + 1 fruta + agua con limón</div></div>
+    <div class="mm-row"><div class="mm-time">12:30pm</div><div class="mm-food">Pollo 200g a la plancha + arroz ¾ taza + ensalada grande</div></div>
+    <div class="mm-row"><div class="mm-time">15:00pm</div><div class="mm-food">4 huevos sancochados + 1 plátano (post gym)</div></div>
+    <div class="mm-row"><div class="mm-time">19:30pm</div><div class="mm-food">Proteína 150g + verduras salteadas (SIN carbos)</div></div>
+  </div>
+  <div class="water-card">
+    <div class="water-title">💧 Agua hoy — meta 3 litros (12 vasos)</div>
+    <div class="water-grid" id="water-grid-hoy"></div>
+    <div class="water-txt" id="water-txt-hoy">0 / 12 vasos (0L)</div>
+  </div>
+  <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin:12px 0 8px">Tareas del día</div>
+  ${d.sections.map((sec,gi)=>`
+    <div class="sec-lbl">${sec.g}</div>
+    ${sec.tasks.map((t,ti)=>{
+      const k=key(dispWeek,di,gi,ti);
+      const hasEx=t.ex&&EX_DATA[t.ex];
+      return`<div class="ex-item">
+        <div class="chkbox ${ST[k]?'on':''}" onclick="toggle('${k}',this)"></div>
+        <div class="ex-content">
+          <div class="ex-name ${ST[k]?'done':''}">${t.name}</div>
+          ${hasEx?`<div class="ex-detail" style="color:var(--g);cursor:pointer" onclick="showExModal('${t.ex}')">Ver imagen y técnica →</div>`:''}
+        </div>
+        ${hasEx?`<div class="ex-img-btn" onclick="showExModal('${t.ex}')"><img src="${EX_DATA[t.ex].img}" alt="${t.name}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=no-img>💪</span>'"></div>`:''}
+      </div>`;
+    }).join('')}
+  `).join('')}
+  <button class="alco-btn" style="margin-top:12px" onclick="document.getElementById('alco-modal').classList.add('open')">🍺 Tomé alcohol anoche — ¿Qué hago?</button>`;
+  renderWater();
+}
+
+function renderWater(){
+  const g=document.getElementById('water-grid-hoy');if(!g)return;
+  const today=new Date().toDateString();
+  const wk='water_'+today;
+  let count=0;try{count=parseInt(localStorage.getItem(wk)||'0');}catch(e){}
+  g.innerHTML='';
+  for(let i=0;i<12;i++){
+    const btn=document.createElement('div');
+    btn.className='wglass'+(i<count?' full':'');
+    btn.textContent=i<count?'💧':'○';
+    const idx=i+1;
+    btn.onclick=()=>{try{localStorage.setItem(wk,idx);}catch(e){}renderWater();};
+    g.appendChild(btn);
+  }
+  const txt=document.getElementById('water-txt-hoy');
+  if(txt)txt.textContent=count+'/12 vasos ('+Math.round(count*0.25*10)/10+'L)';
+}
+
+function renderMentalChecks(){
+  const c=document.getElementById('mc-tasks');if(!c)return;
+  c.innerHTML=MENTAL_CHK.map((t,i)=>{
+    const k=mkey(cmcw,i);
+    return`<div class="ex-item">
+      <div class="chkbox ${ST[k]?'on':''}" onclick="toggle('${k}',this);renderMentalChecks()"></div>
+      <div class="ex-content"><div class="ex-name ${ST[k]?'done':''}">${t}</div></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.mc-wtab').forEach((b,i)=>b.classList.toggle('active',i===cmcw-1));
+}
+
+function updateProgCards(){
+  const c=document.getElementById('prog-weeks');if(!c)return;c.innerHTML='';
+  for(let w=1;w<=4;w++){
+    let total=0,done=0;
+    DAYS_DATA.forEach((d,di)=>d.sections.forEach((s,gi)=>{total+=s.tasks.length;done+=s.tasks.filter((_,ti)=>ST[key(w,di,gi,ti)]).length;}));
+    MENTAL_CHK.forEach((_,i)=>{if(ST[mkey(w,i)])done++;total++;});
+    const pct=total>0?Math.round((done/total)*100):0;
+    const div=document.createElement('div');div.className='wpc';
+    div.innerHTML=`<div class="wpc-top"><span class="wpc-title">Semana ${w}</span><span class="wpc-pct">${pct}%</span></div><div class="wpc-bar"><div class="wpc-fill" style="width:${pct}%"></div></div><div class="wpc-sub">${done} de ${total} tareas completadas</div>`;
+    c.appendChild(div);
+  }
+}
+
+function goScreen(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='prog'){updateProgCards();}
+  if(id==='hoy'){renderTodayScreen();}
+  if(id==='mental'){renderMentalChecks();}
+}
+
+const gymTabs=document.getElementById('gym-wtabs');
+for(let w=1;w<=4;w++){
+  const b=document.createElement('button');b.className='wtab'+(w===1?' active':'');b.textContent='Semana '+w;
+  const ww=w;b.onclick=()=>switchGymWeek(ww);gymTabs.appendChild(b);
+}
+
+const mcWT=document.getElementById('mc-wtabs');
+for(let w=1;w<=4;w++){
+  const b=document.createElement('button');b.className='mc-wtab'+(w===1?' active':'');b.textContent='S'+w;
+  const ww=w;b.onclick=()=>{cmcw=ww;renderMentalChecks();};mcWT.appendChild(b);
+}
+
+renderTodayScreen();
+switchGymWeek(1);
+renderMentalChecks();
+updateOverall();
+updateProgCards();
+
+setTimeout(()=>{const sp=document.getElementById('splash');sp.style.opacity='0';setTimeout(()=>sp.style.display='none',600);},2200);
+</script>
+</body>
+</html>
